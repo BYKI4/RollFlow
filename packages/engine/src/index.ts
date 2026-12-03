@@ -6,6 +6,8 @@ import type {
   ArmorEquipment, ArmorId, CharacterDefinition, CustomEquipment, DamageType, EquipmentModifierTarget, Weapon,
 } from '@rollflow/shared';
 
+export { characterPresets, loadCharacterPreset } from './character-presets.js';
+
 export function abilityModifier(score: number): number {
   return Math.floor((abilityScoreSchema.parse(score) - 10) / 2);
 }

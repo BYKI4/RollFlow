@@ -27,6 +27,7 @@ Make RollFlow attractive, intuitive, unobtrusive, and understandable without ins
 ### Cognitive load and progressive disclosure
 
 - Show information relevant to the current task. Separate character configuration from active combat.
+- Group related functionality into logically coherent sections. Give unrelated gameplay mechanics separate sections even when combining them would simplify the layout.
 - Lead with compact summaries and make calculated results more prominent than their configuration. Collapse advanced settings by default where appropriate while keeping them easy to find.
 - Use consistent terminology and placement. Limit simultaneous statistics, actions, options, animations, and decorative effects.
 - Balance useful information density with readable type and spacing. Use progressive disclosure for complex mechanics.
@@ -50,6 +51,20 @@ Make RollFlow attractive, intuitive, unobtrusive, and understandable without ins
 - Provide timely action feedback and explain validation errors in plain language. Preserve input after recoverable errors and prevent accidental duplicate submissions.
 - Support keyboard navigation and visible focus. Clearly distinguish disabled controls.
 - Visually distinguish destructive actions and protect against accidental activation where appropriate.
+
+### Dialog action hierarchy
+
+Use the following owner-approved action order in all RollFlow dialogs:
+
+1. **Primary action first.** Place the intended or most likely action first and give it the strongest visual prominence.
+2. **Destructive alternative second.** Clearly distinguish actions that discard, delete, or remove data from ordinary secondary actions.
+3. **Cancellation last.** Keep the action that dismisses the dialog without applying changes easily accessible.
+
+Keep this order across desktop, tablet, and mobile layouts, including when actions wrap or stack. Use button labels that explicitly describe their consequences. The order is a functional UX requirement. Colors, filled and outlined styles, typography, and other visual details remain provisional until the dedicated visual design phase.
+
+### Unsaved changes in forms
+
+Forms that require an explicit save must identify edits with subtle, consistent indicators. Mark changed fields against the saved values. Carry the same indicator to collapsed sections and item summaries, and mark collections when items are added or removed. Use one compact legend and expose the indicators to assistive technology without changing field names or shifting layouts. Keep keyboard focus, validation errors, and unsaved edits visually distinct. Clear the indicators when values match the saved version again, including after save or discard. Dot size, background tint, and border styling remain provisional until the dedicated visual design phase.
 
 ## Planned interface modes
 
@@ -76,9 +91,11 @@ Keep current HP, available actions, and relevant attack modifiers immediately ac
 
 ## Character configuration
 
-Use the owner-approved character editor as the reference for future screens. Follow its compact summaries, clear edit actions, and live previews. Broader usability validation is tracked in the [backlog](BACKLOG.md).
+Use the Sprint 1 character editor as the owner-approved functional UX reference for future RollFlow screens. Its approved workflows and logical section grouping include the independent Armor and Spellcasting panels, compact summaries, clear edit actions, and live previews. Exact section positioning, visual styling, spacing, typography, and colors remain provisional until the dedicated visual design phase. Broader usability validation is tracked in the [backlog](BACKLOG.md).
 
 Group related fields and use selectors for known choices. Use sensible defaults for standard D&D configurations and make custom options easy to reach. Show derived statistics and attack and damage formulas immediately. Visually distinguish calculated results from editable values. Prefer familiar D&D terms and use concise contextual help for unfamiliar settings.
+
+Use the existing editor for new characters and keep creation, deletion, and saved selection together. Keep unsaved creation visible even before fields change. Show field markers only for edits relative to the initial defaults. Confirm deletions with the selected character's name, give the destructive action its own styling, and offer a clear creation action when the collection is empty.
 
 ### Weapon summaries and settings
 

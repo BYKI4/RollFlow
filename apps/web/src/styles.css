@@ -24,6 +24,20 @@ button, input, select { font: inherit; }
 .editor { padding-block: 1.4rem 2.5rem; }
 h1 { font-size: clamp(1.65rem, 4vw, 2.2rem); font-weight: 750; margin-bottom: 1rem; }
 h2 { font-size: 1.15rem; font-weight: 700; }
+.character-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
+.character-controls .field { flex: 0 1 13rem; }
+.character-controls select { min-height: 2.75rem; }
+.character-message { margin: -.4rem 0 .85rem; }
+.character-confirmation { margin: auto; width: min(32rem, calc(100% - 2rem)); }
+.character-confirmation::backdrop { background: #0006; }
+.character-confirmation p { margin-top: .5rem; }
+.character-dialog-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; margin-top: 1rem; }
+.field select:disabled, button:disabled { background: #e9ede7; color: var(--muted); cursor: not-allowed; }
+.spell-slots { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .75rem; }
+.spell-slots h3 { font-size: 1rem; font-weight: 700; }
+.spell-slot-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; gap: .5rem; align-items: start; margin-top: .65rem; }
+.spell-slot-row select, .spell-slot-row input { min-height: 2.75rem; }
+.spell-slot-row .quiet { margin-top: 1.45rem; }
 .editor-grid, .profile-column, .weapon-list { display: grid; gap: 1rem; align-content: start; }
 .editor-grid { align-items: start; }
 .panel { background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; min-width: 0; }
@@ -41,6 +55,20 @@ h2 { font-size: 1.15rem; font-weight: 700; }
 
 .field { display: grid; gap: .25rem; min-width: 0; align-content: start; }
 .field span, .result-label { font-size: .84rem; font-weight: 650; }
+.change-label { position: relative; display: inline-block; max-width: 100%; padding-inline-end: .95rem; }
+.field .change-label { justify-self: start; }
+.change-dot {
+  position: absolute;
+  inset-inline-end: .1rem;
+  inset-block-start: .47em;
+  width: .53rem;
+  height: .53rem;
+  border-radius: 50%;
+  background: var(--green);
+  visibility: hidden;
+}
+.change-dot[data-visible] { visibility: visible; }
+.change-legend { display: block; margin-bottom: .6rem; color: var(--muted); font-size: .84rem; }
 .field input, .field select {
   width: 100%;
   min-width: 0;
@@ -51,6 +79,15 @@ h2 { font-size: 1.15rem; font-weight: 700; }
   padding: .4rem .55rem;
 }
 .field [aria-invalid=true] { border-color: var(--error); }
+.field[data-changed] :is(input, select):not([aria-invalid=true]) {
+  background-color: #edf5ed;
+  border-color: var(--green);
+}
+.check[data-changed] {
+  background-color: #edf5ed;
+  border-radius: .4rem;
+  box-shadow: inset 0 0 0 1px var(--green);
+}
 .hint, .error { font-size: .84rem; margin-top: .55rem; }
 .hint { color: var(--muted); }
 .error { color: var(--error); }
@@ -91,6 +128,7 @@ h2 { font-size: 1.15rem; font-weight: 700; }
 .check input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
 .proficiency { margin-block: .35rem; }
 .damage-components { display: grid; gap: .65rem; margin-bottom: .7rem; }
+.damage-heading { font-size: .9rem; font-weight: 700; }
 .component { border: 1px solid var(--line); border-radius: .5rem; padding: .65rem; min-width: 0; }
 .component legend { padding-inline: .3rem; font-size: .9rem; font-weight: 700; }
 .damage-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -100,8 +138,10 @@ h2 { font-size: 1.15rem; font-weight: 700; }
 .primary:hover { background: #1c4938; }
 .secondary { border: 1px solid #aab8ae; color: var(--green); }
 .secondary:hover { background: #edf5ed; }
-.quiet:hover { background: #f7eeeb; }
+.quiet:hover, .secondary.danger:hover { background: #f7eeeb; }
 .danger { color: var(--error); }
+.secondary.danger { border-color: var(--error); }
+.secondary.danger:focus-visible { outline-color: var(--error); }
 .empty { margin-top: .8rem; color: var(--muted); }
 
 @media (min-width: 36rem) {
