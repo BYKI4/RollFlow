@@ -1,0 +1,19 @@
+{
+  "name": "rollflow",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build:packages": "npm run build -w @rollflow/shared && npm run build -w @rollflow/engine",
+    "dev": "npm run build:packages && concurrently --kill-others-on-fail -n web,server \"npm run dev -w @rollflow/web\" \"npm run dev -w @rollflow/server\"",
+    "test": "npm run build:packages && vitest run",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build:packages && npm run build -w @rollflow/server && npm run build -w @rollflow/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  }
+}

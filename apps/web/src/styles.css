@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1e2925;
+  background: #f3f4ee;
+  --muted: #506059;
+  --line: #dce2d9;
+  --green: #245945;
+  --error: #a12f2a;
+}
+
+body { min-width: 280px; }
+button { cursor: pointer; }
+button, input, select { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.page-width { width: min(100% - 2rem, 71rem); margin-inline: auto; }
+.site-header { background: #1c352b; color: #fff; padding-block: .8rem; font-weight: 750; }
+.editor { padding-block: 1.4rem 2.5rem; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.2rem); font-weight: 750; margin-bottom: 1rem; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+.editor-grid, .profile-column, .weapon-list { display: grid; gap: 1rem; align-content: start; }
+.editor-grid { align-items: start; }
+.panel { background: #fff; padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; min-width: 0; }
+.section-heading, .weapon-heading, .component-footer, .weapon-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem .85rem;
+}
+.weapon-heading h3 { font-size: 1rem; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.character-fields, .weapon-options, .damage-options, .ability-grid { display: grid; gap: .75rem; }
+.character-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
+.full { grid-column: 1 / -1; }
+
+.field { display: grid; gap: .25rem; min-width: 0; align-content: start; }
+.field span, .result-label { font-size: .84rem; font-weight: 650; }
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.7rem;
+  border: 1px solid #aab8ae;
+  background: #fff;
+  border-radius: .4rem;
+  padding: .4rem .55rem;
+}
+.field [aria-invalid=true] { border-color: var(--error); }
+.hint, .error { font-size: .84rem; margin-top: .55rem; }
+.hint { color: var(--muted); }
+.error { color: var(--error); }
+.ability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
+.ability {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem;
+  align-items: end;
+}
+.ability output { min-width: 2.25rem; text-align: center; line-height: 2.7rem; }
+.ability output, .proficiency-result output { color: var(--green); font-weight: 750; font-variant-numeric: tabular-nums; }
+.proficiency-result { color: var(--muted); font-size: .85rem; }
+.proficiency-result output { margin-left: .25rem; }
+
+.weapon-list { margin-top: .85rem; }
+.weapon { border: 1px solid var(--line); border-radius: .65rem; padding: .85rem; min-width: 0; }
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  background: #edf5ed;
+  border-radius: .5rem;
+  color: #204a38;
+  padding: .6rem .8rem;
+  margin-top: .55rem;
+  overflow-wrap: anywhere;
+}
+.result strong, .result output, .damage-formula { font-weight: 750; font-variant-numeric: tabular-nums; }
+.weapon-configuration { margin-top: .85rem; }
+.weapon-name, .damage-hint { margin-bottom: .65rem; }
+.equipment-summary { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.equipment-actions { margin-top: .7rem; }
+.weapon .field input, .weapon .field select, .weapon .check { min-height: 2.75rem; }
+.die-field { display: grid; align-content: start; gap: .5rem; min-width: 0; }
+.weapon-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.check { display: flex; gap: .5rem; align-items: center; min-height: 2.5rem; font-size: .9rem; }
+.check input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
+.proficiency { margin-block: .35rem; }
+.damage-components { display: grid; gap: .65rem; margin-bottom: .7rem; }
+.component { border: 1px solid var(--line); border-radius: .5rem; padding: .65rem; min-width: 0; }
+.component legend { padding-inline: .3rem; font-size: .9rem; font-weight: 700; }
+.damage-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.component-footer { margin-top: .25rem; }
+.primary, .secondary, .quiet { padding: .4rem .7rem; min-height: 2.75rem; border-radius: .4rem; font-size: .88rem; font-weight: 650; }
+.primary { color: #fff; background: var(--green); }
+.primary:hover { background: #1c4938; }
+.secondary { border: 1px solid #aab8ae; color: var(--green); }
+.secondary:hover { background: #edf5ed; }
+.quiet:hover { background: #f7eeeb; }
+.danger { color: var(--error); }
+.empty { margin-top: .8rem; color: var(--muted); }
+
+@media (min-width: 36rem) {
+  .weapon-options { grid-template-columns: 1.2fr .8fr 1fr; }
+  .damage-options { grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 53rem) {
+  .editor-grid { grid-template-columns: minmax(19rem, 2fr) minmax(0, 3fr); }
+  .panel { padding: 1.1rem; }
+}
